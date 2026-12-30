@@ -40808,11 +40808,7 @@ body.m-phone #poswin .dtb{flex-wrap:nowrap;overflow-x:auto}
 body.m-phone #poswin .dtb button{min-height:38px;flex:none}
 body.m-phone #poswin .body{overflow:auto;-webkit-overflow-scrolling:touch}
 body.m-phone #poswin .foot .btn{min-height:42px;min-width:84px;font-size:15px}
-body.m-phone #pgrid{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;width:auto!important;height:auto!important;margin:4px}
-body.m-phone #pgrid .sv{position:static!important;width:auto;height:auto;min-height:62px;gap:4px;padding:5px 7px;border-radius:6px}
-body.m-phone #pgrid .sv label{font-size:13px}body.m-phone #pgrid .sv input[type=number]{width:64px;height:28px;font-size:14px}
-body.m-phone #pgrid .sv input[type=range]{height:26px}
-body.m-phone .dlg .win:not(#poswin){left:3vw!important;top:8vh!important;width:94vw!important;max-height:84vh}
+body.m-phone #poswin .body{background:linear-gradient(to left,rgba(127,127,127,.16) 30px,transparent 30px)}body.m-phone #pgrid{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:4px;width:auto!important;height:auto!important;margin:3px 34px 3px 3px}body.m-phone #pgrid .sv{position:static!important;width:auto;height:auto;min-height:0;gap:1px;padding:2px 5px;border-radius:5px}body.m-phone #pgrid .sv label{font-size:12px}body.m-phone #pgrid .sv input[type=number]{width:54px;height:22px;font-size:13px}body.m-phone #pgrid .sv input[type=range]{height:18px}body.m-phone #pgrid .sv input[readonly]{caret-color:transparent}body.m-phone .dlg .win:not(#poswin){left:3vw!important;top:8vh!important;width:94vw!important;max-height:84vh}
 /* men\xFA */
 #mSheet{position:fixed;inset:0;z-index:70;background:#0006;display:flex;align-items:flex-end}
 #mSheet.hidden{display:none}
@@ -42312,7 +42308,7 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
       $2("pframes").value = b2.frames;
       $2("posdlg").classList.remove("hidden");
       dlgSync();
-      $2("pframes").focus();
+      if (!MOVIL) $2("pframes").focus();
     }, closePos = function(ok) {
       if (!dlg) return;
       const m2 = curM();
@@ -43443,6 +43439,33 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
       e2.preventDefault();
       l2.closest(".sv").classList.toggle("pick");
     });
+    if (MOVIL) {
+      const PW_ = $2("poswin"), lock = (i2) => {
+        i2.readOnly = true;
+        i2.dataset.mro = "1";
+      }, isNum = (t2) => t2 && t2.tagName === "INPUT" && (t2.type === "number" || t2.type === "text") && PW_.contains(t2);
+      let tq = null;
+      new MutationObserver(() => PW_.querySelectorAll("input[type=number],input[type=text]").forEach((i2) => {
+        if (!i2.dataset.mro && document.activeElement !== i2) lock(i2);
+      })).observe(PW_, { childList: true, subtree: true });
+      PW_.querySelectorAll("input[type=number],input[type=text]").forEach(lock);
+      PW_.addEventListener("pointerdown", (e2) => {
+        tq = isNum(e2.target) && e2.pointerType !== "mouse" ? { t: e2.target, x: e2.clientX, y: e2.clientY, ms: performance.now() } : null;
+      }, true);
+      PW_.addEventListener("pointercancel", () => {
+        tq = null;
+      }, true);
+      PW_.addEventListener("pointerup", (e2) => {
+        const q2 = tq;
+        tq = null;
+        if (!q2 || q2.t !== e2.target) return;
+        if (Math.hypot(e2.clientX - q2.x, e2.clientY - q2.y) > 10 || performance.now() - q2.ms > 600) return;
+        q2.t.readOnly = false;
+      }, true);
+      PW_.addEventListener("focusout", (e2) => {
+        if (isNum(e2.target)) lock(e2.target);
+      }, true);
+    }
     let dlg = null;
     buildPos();
     $2("pframes").addEventListener("input", () => dlg && dlgSync());
