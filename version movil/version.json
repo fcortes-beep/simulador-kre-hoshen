@@ -1,14 +1,11 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "fecha": "30-12-2026",
- "android": "https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.1/Kre-Hoshen-Android-1.0.1.apk",
+ "android": "https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.2/Kre-Hoshen-Android-1.0.2.apk",
  "ios": "https://fcortes-beep.github.io/simulador-kre-hoshen/ios/Kre-Hoshen.mobileconfig",
  "notas": [
-  "El celular ahora tiene todo lo del programa de PC (menos lo del robot real): editor de bloques, ventana Position para mover cada servo, Toolbox, tabla de movimientos y mensajes, cada uno en su pestaña.",
-  "Menú ☰ con los mismos menús del PC: Archivo, Editar, Ver, Proyecto y Ayuda.",
-  "Guardar movimientos (.xml de HeartToHeart4 o .json): en Android quedan en Documentos/Kre-Hoshen y se pueden compartir (WhatsApp, Drive, correo) para pasarlos al PC; en iPhone/iPad se comparten o se descargan.",
-  "Ventana Position adaptada al dedo: los servos en una grilla grande, abajo de la pantalla para seguir viendo el robot. Doble toque en un bloque Pos para abrirla; los bloques se arrastran con el dedo.",
-  "Botón ⇕ para agrandar el panel de abajo cuando se edita.",
-  "Aviso de versión nueva como en el PC: Actualizar ahora, Más tarde o Quedarme en esta versión (también en Ayuda → Buscar actualizaciones)."
+  "Ventana Position más cómoda en el celular: los cuadros de los servos son más chicos y a la derecha queda una franja libre para deslizar hacia abajo.",
+  "Al deslizar sobre los servos ya no se abre el teclado: aparece solo con un toque corto en el número.",
+  "La ventana Position ya no abre el teclado sola al abrirse."
  ]
 }
