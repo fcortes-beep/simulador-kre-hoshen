@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulador Kre'-Hoshen · Descargar</title>
+<meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f5f8;--pn:#fff;--ink:#1d2330;--mu:#5d6675;--ln:#dde1e8;--ac:#1565c0;--ok:#2e7d32}
+@media (prefers-color-scheme:dark){:root{--bg:#15181e;--pn:#1f232b;--ink:#e8eaef;--mu:#a3abb8;--ln:#333a46;--ac:#64a5f0;--ok:#66bb6a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+header img{width:60px;height:60px;border-radius:14px;box-shadow:0 2px 8px #0002}
+h1{font-size:22px;margin:0;line-height:1.2}header p{margin:2px 0 0;color:var(--mu);font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;margin:14px 0}
+.card.me{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 30%,transparent)}
+.card h2{margin:0 0 4px;font-size:19px;display:flex;align-items:center;gap:8px}
+.card .tag{font-size:12px;font-weight:600;color:#fff;background:var(--ac);border-radius:10px;padding:1px 8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:17px;margin:12px 0 6px;padding:0 16px}
+.btn.sec{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+ol{margin:8px 0 0;padding-left:22px}li{margin:6px 0}
+.mu{color:var(--mu);font-size:14px}
+kbd{font:inherit;font-weight:700;border:1px solid var(--ln);border-radius:6px;padding:0 6px;background:var(--bg)}
+footer{color:var(--mu);font-size:13px;text-align:center;margin-top:26px}
+body[data-solo=android] #ios,body[data-solo=ios] #android{display:none}
+</style>
+</head>
+<body data-solo="android">
+<main>
+ <header><img src="" data-src="apple-touch-icon.png" alt=""><div><h1>Simulador Kre'-Hoshen</h1><p>Para ver los movimientos del robot del equipo Koona en el celular o la tablet · versión 1.0.0</p></div></header>
+
+ <section class="card" id="android">
+  <h2>🤖 Android <span class="tag" data-me="android" hidden>tu equipo</span></h2>
+  <a class="btn" id="apk" href="https://github.com/fcortes-beep/simulador-kre-hoshen/releases/download/android-v1.0.0/Kre-Hoshen-Android-1.0.0.apk">⬇ Descargar el instalador (.apk)</a>
+  <ol>
+   <li>Toca <b>Descargar el instalador</b>.</li>
+   <li>Abre el archivo descargado. Si el teléfono lo pide, toca <b>Configuración</b> y activa <b>Permitir de esta fuente</b>.</li>
+   <li>Toca <b>Instalar</b> → <b>Aceptar</b>. Si aparece Play Protect, toca <b>Instalar de todas formas</b>. Listo: la app <b>Kre'-Hoshen</b> queda en tu pantalla.</li>
+  </ol>
+  <a class="btn sec" data-href="app/">Abrir la app sin instalar el .apk</a>
+  <p class="mu">En Chrome también puedes tocar <kbd>⋮</kbd> → <b>Instalar app</b> (o <b>Agregar a la pantalla principal</b>).</p>
+ </section>
+
+ <section class="card" id="ios">
+  <h2> iPhone y iPad <span class="tag" data-me="ios" hidden>tu equipo</span></h2>
+  <a class="btn" data-href="ios/Kre-Hoshen.mobileconfig">⬇ Descargar el instalador para iPhone/iPad</a>
+  <ol>
+   <li>Toca el botón <b>en Safari</b> y luego <b>Permitir</b>.</li>
+   <li>Abre <b>Ajustes</b> → <b>Perfil descargado</b> (arriba del todo).</li>
+   <li>Toca <b>Instalar</b> → <b>Instalar</b> (pide el código del iPhone). Listo: la app <b>Kre'-Hoshen</b> queda en tu pantalla.</li>
+  </ol>
+  <p class="mu">El perfil solo agrega el ícono de la app; dice «No verificado» porque no viene de la App Store. Se puede quitar en Ajustes → General → VPN y gestión de dispositivos.</p>
+  <p class="mu"><b>Otra forma:</b> <a data-href="app/">abre la app en Safari</a> → <b>Compartir</b> <kbd>⬆︎</kbd> → <b>Agregar a pantalla de inicio</b>.</p>
+ </section>
+
+ <section class="card">
+  <h2>📦 Cómo ver los movimientos del equipo</h2>
+  <ol>
+   <li>Copia al teléfono el proyecto: el archivo <b>.h4p</b> y los <b>.xml</b> de los movimientos.</li>
+   <li>En la app toca <b>Archivos</b> → <b>Abrir proyecto o movimientos…</b> y marca todos esos archivos.</li>
+   <li>En <b>Movimientos</b> toca uno para verlo. En <b>Mando</b> puedes usar los botones del mando como en el robot; con <b>⛶</b> queda solo el robot en pantalla.</li>
+  </ol>
+  <p class="mu">La app solo muestra los movimientos: no se conecta al robot (para eso está el programa del computador).</p>
+ </section>
+ <p class="mu" style="text-align:center">¿Computador con Windows? <a href="https://github.com/fcortes-beep/simulador-kre-hoshen/releases/latest">Descarga el programa para PC</a> (versión 1.1.0, se conecta al robot).</p>
+ <footer>Equipo Koona · App Kre'-Hoshen 1.0.0 para Android, iPhone y iPad</footer>
+</main>
+<script>
+const base=document.body.dataset.solo?'../':'./';
+for(const a of document.querySelectorAll('[data-href]'))a.href=base+a.dataset.href;
+for(const i of document.querySelectorAll('[data-src]'))i.src=base+i.dataset.src;
+const ua=navigator.userAgent,os=/android/i.test(ua)?'android':/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':null;
+if(os){const c=document.getElementById(os);c.classList.add('me');document.querySelector(`[data-me=${os}]`).hidden=false;c.parentNode.insertBefore(c,c.parentNode.querySelector('.card'))}
+</script>
+</body>
+</html>
