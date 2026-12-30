@@ -11,8 +11,8 @@ Simulador 3D del robot **Kondo KHR-3HV (Kre'-Hoshen)** del Equipo Koona, con un 
 | Dispositivo | Versión | Descarga |
 |---|---|---|
 | 🖥️ **PC (Windows)** | 1.1.0 | **[Descargar instalador .exe](https://github.com/fcortes-beep/simulador-kre-hoshen/releases/download/v1.1.0/Instalar-Simulador-Kre-Hoshen-1.1.0.exe)** · [todas las versiones](https://github.com/fcortes-beep/simulador-kre-hoshen/releases) |
-| 🤖 **Android** | 1.0.0 | **[Descargar .apk](https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.0/Kre-Hoshen-Android-1.0.0.apk)** |
-| 🍎 **iPhone / iPad** | 1.0.0 | **[Instalar](https://fcortes-beep.github.io/simulador-kre-hoshen/ios/Kre-Hoshen.mobileconfig)** (abrir en Safari) |
+| 🤖 **Android** | 1.0.1 | **[Descargar .apk](https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.1/Kre-Hoshen-Android-1.0.1.apk)** |
+| 🍎 **iPhone / iPad** | 1.0.1 | **[Instalar](https://fcortes-beep.github.io/simulador-kre-hoshen/ios/Kre-Hoshen.mobileconfig)** (abrir en Safari) |
 
 La app para celular y tablet solo muestra los movimientos (no se conecta al robot). Instrucciones y versiones anteriores en **[version movil](version%20movil/)**.
 
