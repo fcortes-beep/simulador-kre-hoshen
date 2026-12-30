@@ -254,9 +254,9 @@ rkJggg==
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Instala la app Kre'-Hoshen 1.0.1 del equipo Koona en la pantalla de inicio. Solo agrega un ícono: no cambia ninguna otra configuración del iPhone o iPad.</string>
+	<string>Instala la app Kre'-Hoshen 1.0.2 del equipo Koona en la pantalla de inicio. Solo agrega un ícono: no cambia ninguna otra configuración del iPhone o iPad.</string>
 	<key>PayloadDisplayName</key>
-	<string>Kre'-Hoshen 1.0.1</string>
+	<string>Kre'-Hoshen 1.0.2</string>
 	<key>PayloadIdentifier</key>
 	<string>cl.koona.krehoshen</string>
 	<key>PayloadOrganization</key>
