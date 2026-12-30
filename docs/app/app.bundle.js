@@ -40785,6 +40785,43 @@ body.m-phone #browser .bmsrch input[type=search]{min-height:38px;font-size:16px}
 .mset .mrowb{display:flex;gap:8px;flex-wrap:wrap}
 .mset p{margin:0;color:var(--mu);line-height:1.45;font-size:13px}
 body.m-phone .dlg .win{max-width:94vw;font-size:15px}
+#mTabs{overflow-x:auto;scrollbar-width:none}#mTabs::-webkit-scrollbar{display:none}
+#mTabs button{flex:0 0 auto!important;padding:0 12px!important;max-width:none}
+body.m-phone.m-big #mob{grid-template-rows:auto auto minmax(0,.55fr) auto auto minmax(0,1.6fr)}
+body.m-phone.m-land.m-big #mob{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr)}
+body.m-phone #mPanel .dock{flex:1;min-height:0;border:0}
+body.m-phone #mPanel .dock.hidden{display:flex!important}
+body.m-phone #mPanel .dock>header{display:none}
+body.m-phone #medit>.dtb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+body.m-phone #medit>.dtb button{min-height:38px;padding:0 9px;flex:none;font-size:14px}
+body.m-phone #tabs .tab{min-height:36px;font-size:14px}
+body.m-phone #cwrap{touch-action:pan-x pan-y}
+body.m-phone #mtable table{font-size:14px}body.m-phone #mtable td,body.m-phone #mtable th{padding:6px 6px}
+body.m-phone #mtable .dtb button{min-height:38px;min-width:38px}
+body.m-phone #msgs{font-size:13px}body.m-phone #msgs .dtb button{min-height:36px}
+body.m-phone .tool{min-height:44px;font-size:15px}
+/* ventana Position: abajo, a todo el ancho, para seguir viendo el robot arriba */
+body.m-phone #posdlg{pointer-events:none}
+body.m-phone #poswin{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100vw!important;max-width:100vw!important;max-height:62vh;border-radius:12px 12px 0 0;font-size:14px}
+body.m-phone.m-land #poswin{left:auto!important;width:min(62vw,720px)!important;max-height:100vh;top:0!important;border-radius:0}
+body.m-phone #poswin .dtb{flex-wrap:nowrap;overflow-x:auto}
+body.m-phone #poswin .dtb button{min-height:38px;flex:none}
+body.m-phone #poswin .body{overflow:auto;-webkit-overflow-scrolling:touch}
+body.m-phone #poswin .foot .btn{min-height:42px;min-width:84px;font-size:15px}
+body.m-phone #pgrid{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;width:auto!important;height:auto!important;margin:4px}
+body.m-phone #pgrid .sv{position:static!important;width:auto;height:auto;min-height:62px;gap:4px;padding:5px 7px;border-radius:6px}
+body.m-phone #pgrid .sv label{font-size:13px}body.m-phone #pgrid .sv input[type=number]{width:64px;height:28px;font-size:14px}
+body.m-phone #pgrid .sv input[type=range]{height:26px}
+body.m-phone .dlg .win:not(#poswin){left:3vw!important;top:8vh!important;width:94vw!important;max-height:84vh}
+/* men\xFA */
+#mSheet{position:fixed;inset:0;z-index:70;background:#0006;display:flex;align-items:flex-end}
+#mSheet.hidden{display:none}
+#mSheet .msh{background:var(--pn);color:var(--ink);width:100%;max-height:85vh;overflow:auto;border-radius:14px 14px 0 0;padding:6px 10px calc(10px + env(safe-area-inset-bottom))}
+#mSheet .mshh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--pn);padding:4px 0}
+#mSheet h4{margin:10px 2px 4px;color:var(--mu);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+#mSheet .mi{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;border:0;border-bottom:1px solid var(--ln2);background:transparent;color:var(--ink);font:inherit;font-size:15.5px;text-align:left;padding:0 6px}
+#mSheet .mi .i{width:24px;text-align:center}#mSheet .mi kbd{display:none}#mSheet .mi.on{color:var(--ac);font-weight:600}
+#mSheet .mi:disabled{opacity:.45}
 /* celular acostado: robot a la izquierda, controles a la derecha */
 #mTop{grid-area:top}#mToast{grid-area:toast}#mView{grid-area:view}#mPlay{grid-area:play}#mTabs{grid-area:tabs}#mPanel{grid-area:panel}
 body.m-phone #mob{grid-template-areas:"top" "toast" "view" "play" "tabs" "panel"}
@@ -40807,24 +40844,29 @@ body.m-narrow #left.closed{display:none}
     root.id = "mob";
     root.innerHTML = `<div id="mTop"><img src="${document.querySelector("#title img")?.src || ""}" alt="">
    <div class="mt"><b data-x="proj">Kre'-Hoshen</b><small data-x="mot">\u2014</small></div>
-   <button class="mb" data-m="solo" title="Ver solo el robot">\u26F6</button></div>
+   <button class="mb" data-mm="solo" title="Ver solo el robot">\u26F6</button><button class="mb" data-mm="menu" title="Men\xFA">\u2630</button></div>
+  <div id="mSheet" class="hidden" role="dialog" aria-label="Men\xFA"><div class="msh"><div class="mshh"><b>Men\xFA</b><button class="mb" data-mm="menuX" aria-label="Cerrar">\u2715</button></div><div data-x="sheet"></div></div></div>
   <div id="mToast" aria-live="polite"></div>
   <div id="mView"></div>
-  <div id="mPlay"><button class="mb" data-m="play" title="Reproducir">\u25B6</button><button class="mb" data-m="stop" title="Detener">\u25A0</button>
-   <button class="mb" data-m="loop" title="Repetir">\u{1F501}</button><select data-x="spd" aria-label="Velocidad"></select><span class="grow"></span>
-   <button class="mb" data-m="pad" title="Mando">\u{1F3AE}</button></div>
-  <div id="mTabs" role="tablist"><button data-t="mov" class="on">Movimientos</button><button data-t="pad">Mando</button><button data-t="arch">Archivos</button><button data-t="cfg">Ajustes</button></div>
+  <div id="mPlay"><button class="mb" data-mm="play" title="Reproducir">\u25B6</button><button class="mb" data-mm="stop" title="Detener">\u25A0</button>
+   <button class="mb" data-mm="loop" title="Repetir">\u{1F501}</button><select data-x="spd" aria-label="Velocidad"></select><span class="grow"></span>
+   <button class="mb" data-mm="big" title="Agrandar el panel de abajo (achica el robot)">\u21D5</button><button class="mb" data-mm="pad" title="Mando">\u{1F3AE}</button></div>
+  <div id="mTabs" role="tablist"><button data-t="mov" class="on">\u{1F3C3} Movimientos</button><button data-t="edit">\u270F\uFE0F Editor</button><button data-t="tabla">\u2630 Tabla</button><button data-t="tool">\u{1F9F0} Toolbox</button><button data-t="pad">\u{1F3AE} Mando</button><button data-t="arch">\u{1F4E6} Archivos</button><button data-t="msg">\u{1F4AC} Mensajes</button><button data-t="cfg">\u2699 Ajustes</button></div>
   <div id="mPanel">
    <div data-mp="mov"><div class="msrch"><input type="search" data-x="q" placeholder="Buscar movimiento\u2026" aria-label="Buscar movimiento"></div><div data-x="list"></div></div>
+   <div data-mp="edit" class="hidden"></div>
+   <div data-mp="tabla" class="hidden"></div>
+   <div data-mp="tool" class="hidden"></div>
+   <div data-mp="msg" class="hidden"></div>
    <div data-mp="pad" class="hidden"></div>
-   <div data-mp="arch" class="hidden"><div class="marow"><button class="mb" data-m="files">\u{1F4E6} Abrir proyecto o movimientos\u2026</button></div>
+   <div data-mp="arch" class="hidden"><div class="marow"><button class="mb" data-mm="files">\u{1F4E6} Abrir proyecto o movimientos\u2026</button></div>
     <p class="mempty" style="padding:10px 14px;text-align:left">Para un proyecto elige el <b>.h4p</b> junto con sus <b>.xml</b> (puedes marcar varios archivos a la vez). Lo que abras queda guardado en el tel\xE9fono para la pr\xF3xima vez.</p><div class="bmbox"></div></div>
    <div data-mp="cfg" class="hidden"><div class="mset">
     <label>Tema <select data-x="ui"></select></label>
     <label>Fondo de la Vista 3D <select data-x="v3"></select></label>
-    <label>F\xEDsica (peso y ca\xEDdas) <button class="mb" data-m="phys"></button></label>
-    <label>Recuadro de equilibrio <button class="mb" data-m="hud"></button></label>
-    <div class="mrowb"><button class="mb" data-m="novedades">\u2605 Novedades</button><button class="mb" data-m="acerca">Acerca de</button></div>
+    <label>F\xEDsica (peso y ca\xEDdas) <button class="mb" data-mm="phys"></button></label>
+    <label>Recuadro de equilibrio <button class="mb" data-mm="hud"></button></label>
+    <div class="mrowb"><button class="mb" data-mm="novedades">\u2605 Novedades</button><button class="mb" data-mm="acerca">Acerca de</button></div>
     <p data-x="ver"></p></div></div>
   </div>
   <input type="file" data-x="pick" multiple hidden>`;
@@ -40845,14 +40887,18 @@ body.m-narrow #left.closed{display:none}
     }
     function setTab(t2) {
       tab = t2;
-      for (const b2 of root.querySelectorAll("#mTabs [data-t]")) b2.classList.toggle("on", b2.dataset.t === t2);
+      C2.onTab && C2.onTab(t2);
+      for (const b3 of root.querySelectorAll("#mTabs [data-t]")) b3.classList.toggle("on", b3.dataset.t === t2);
       for (const p2 of root.querySelectorAll("#mPanel>[data-mp]")) p2.classList.toggle("hidden", p2.dataset.mp !== t2);
       if (t2 === "pad" && !C2.pad.active) C2.pad.setActive(true);
       if (t2 === "cfg") paintCfg();
       if (t2 === "mov") renderList();
+      const b2 = root.querySelector(`#mTabs [data-t="${t2}"]`);
+      if (b2) b2.scrollIntoView({ block: "nearest", inline: "nearest" });
+      dispatchEvent(new Event("resize"));
     }
     function paintCfg() {
-      const p2 = root.querySelector("[data-m=phys]"), h2 = root.querySelector("[data-m=hud]");
+      const p2 = root.querySelector("[data-mm=phys]"), h2 = root.querySelector("[data-mm=hud]");
       p2.textContent = C2.physOn() ? "Activada" : "Apagada";
       p2.classList.toggle("on", C2.physOn());
       const hv = !document.getElementById("hud").classList.contains("hidden");
@@ -40865,7 +40911,7 @@ body.m-narrow #left.closed{display:none}
       const L2 = C2.list(), f2 = q2.toLowerCase(), el = X2("list");
       const rows = L2.filter((m2) => !f2 || m2.name.toLowerCase().includes(f2) || m2.sub.toLowerCase().includes(f2));
       if (!L2.length) {
-        el.innerHTML = `<div class="mempty">No hay movimientos abiertos.<br>Abre el proyecto del equipo (.h4p con sus .xml) o un movimiento.<br><button class="mb" data-m="files">\u{1F4E6} Abrir archivos\u2026</button></div>`;
+        el.innerHTML = `<div class="mempty">No hay movimientos abiertos.<br>Abre el proyecto del equipo (.h4p con sus .xml) o un movimiento.<br><button class="mb" data-mm="files">\u{1F4E6} Abrir archivos\u2026</button></div>`;
         return;
       }
       el.innerHTML = rows.length ? rows.map((m2) => `<div class="mrow${m2.cur ? " cur" : ""}${m2.run ? " run" : ""}" data-i="${m2.i}" role="button"><span class="pi">${m2.run ? "\u25A0" : "\u25B6"}</span><span class="tx"><b>${esc(m2.name)}</b><small>${esc(m2.sub)}</small></span></div>`).join("") : `<div class="mempty">Ning\xFAn movimiento con "${esc(q2)}".</div>`;
@@ -40874,9 +40920,9 @@ body.m-narrow #left.closed{display:none}
       if (mode !== "phone") return;
       X2("proj").textContent = C2.project() || "Kre'-Hoshen";
       X2("mot").textContent = C2.curName() || "Sin movimiento abierto";
-      root.querySelector("[data-m=loop]").classList.toggle("on", document.getElementById("bLoop").classList.contains("on"));
-      root.querySelector("[data-m=pad]").classList.toggle("on", C2.pad.active);
-      root.querySelector("[data-m=solo]").classList.toggle("on", document.body.classList.contains("m-solo"));
+      root.querySelector("[data-mm=loop]").classList.toggle("on", document.getElementById("bLoop").classList.contains("on"));
+      root.querySelector("[data-mm=pad]").classList.toggle("on", C2.pad.active);
+      root.querySelector("[data-mm=solo]").classList.toggle("on", document.body.classList.contains("m-solo"));
       if (tab === "mov") renderList();
       if (tab === "cfg") paintCfg();
     }
@@ -40900,20 +40946,51 @@ body.m-narrow #left.closed{display:none}
         setTimeout(refresh, 30);
         return;
       }
-      const b2 = e2.target.closest("[data-m]");
+      const b2 = e2.target.closest("[data-mm]");
       if (!b2) return;
-      const a2 = b2.dataset.m;
+      const a2 = b2.dataset.mm;
       if (a2 === "play") C2.ACT.play();
       else if (a2 === "stop") C2.ACT.stop();
       else if (a2 === "loop") C2.ACT.loop();
       else if (a2 === "pad") {
         C2.pad.toggle();
       } else if (a2 === "solo") solo(!document.body.classList.contains("m-solo"));
-      else if (a2 === "files") X2("pick").click();
+      else if (a2 === "menu") {
+        fillSheet();
+        document.getElementById("mSheet").classList.remove("hidden");
+      } else if (a2 === "menuX") document.getElementById("mSheet").classList.add("hidden");
+      else if (a2 === "big") {
+        document.body.classList.toggle("m-big");
+        dispatchEvent(new Event("resize"));
+      } else if (a2 === "files") X2("pick").click();
       else if (a2 === "phys") C2.setPhys(!C2.physOn());
       else if (a2 === "hud") C2.setHud(document.getElementById("hud").classList.contains("hidden"));
       else if (C2.ACT[a2]) C2.ACT[a2]();
       setTimeout(refresh, 60);
+    });
+    const SKIP = /* @__PURE__ */ new Set(["w_browser", "w_toolbox", "w_mtable", "w_msgs", "w_v3d", "abrirProy", "syncRobot", "cerrar"]);
+    function fillSheet() {
+      const out = [];
+      for (const menu of document.querySelectorAll("#menubar .menu")) {
+        const title = menu.querySelector("[data-m]").textContent.replace(/\(.\)$/, "");
+        const items = [...menu.querySelectorAll(".drop [data-a]")].filter((b2) => !SKIP.has(b2.dataset.a));
+        if (!items.length) continue;
+        out.push(`<h4>${esc(title)}</h4>`);
+        if (/Archivo/.test(title)) out.push('<button class="mi" data-mm="files"><span class="i">\u{1F4E6}</span>Abrir proyecto (.h4p con sus .xml)\u2026</button>');
+        for (const b2 of items) {
+          const lab = b2.cloneNode(true);
+          lab.removeAttribute("id");
+          out.push(`<button class="mi${b2.classList.contains("on") ? " on" : ""}" data-a="${esc(b2.dataset.a)}"${b2.disabled ? " disabled" : ""}>${lab.innerHTML}</button>`);
+        }
+        if (/Editar/.test(title)) {
+          const sy = document.getElementById("bSync");
+          out.push(`<button class="mi${sy && sy.classList.contains("on") ? " on" : ""}" data-a="sync"><span class="i">\u27F3</span>Sync: el robot 3D se mueve al editar un servo</button>`);
+        }
+      }
+      X2("sheet").innerHTML = out.join("");
+    }
+    document.getElementById("mSheet").addEventListener("click", (e2) => {
+      if (e2.target.id === "mSheet" || e2.target.closest(".mi")) setTimeout(() => document.getElementById("mSheet").classList.add("hidden"), 0);
     });
     X2("q").addEventListener("input", () => {
       q2 = X2("q").value.trim();
@@ -40925,6 +41002,23 @@ body.m-narrow #left.closed{display:none}
       if (f2.length) C2.openFiles(f2);
       setTab("mov");
     });
+    function park(el, tabKey, sub) {
+      if (!el) return;
+      if (!el.__home) {
+        const ph = document.createElement("span");
+        ph.hidden = true;
+        ph.className = "mob-home";
+        el.parentNode.insertBefore(ph, el);
+        el.__home = ph;
+      }
+      root.querySelector(`[data-mp="${tabKey}"]${sub || ""}`).appendChild(el);
+    }
+    function unpark(el) {
+      if (el && el.__home) {
+        el.__home.replaceWith(el);
+        el.__home = null;
+      }
+    }
     function want() {
       const w2 = document.documentElement.clientWidth || innerWidth, h2 = innerHeight, sc = Math.min(screen.width || 9999, screen.height || 9999), coarse = matchMedia("(pointer:coarse)").matches;
       if (w2 < 600 || coarse && (Math.min(w2, h2) < 600 || sc < 600)) return "phone";
@@ -40941,16 +41035,15 @@ body.m-narrow #left.closed{display:none}
       document.body.classList.toggle("m-land", innerWidth > innerHeight);
       if (m2 === "phone") {
         C2.beforePhone && C2.beforePhone();
-        X2("mot");
         root.querySelector("#mView").appendChild(C2.v3dBox);
-        root.querySelector("[data-mp=pad]").appendChild(C2.padEl);
-        root.querySelector("[data-mp=arch] .bmbox").appendChild(C2.bmEl);
+        park(C2.padEl, "pad");
+        park(C2.bmEl, "arch", " .bmbox");
+        for (const [k2, el] of Object.entries(C2.docks || {})) park(el, k2);
         if (prev !== "phone") C2.setHud(false);
       } else if (prev === "phone") {
         C2.v3dSec.appendChild(C2.v3dBox);
-        C2.view.appendChild(C2.padEl);
-        C2.bmHome.appendChild(C2.bmEl);
-        document.body.classList.remove("m-solo");
+        for (const el of [C2.padEl, C2.bmEl, ...Object.values(C2.docks || {})]) unpark(el);
+        document.body.classList.remove("m-solo", "m-big");
       }
       C2.onMode(m2);
       refresh();
@@ -42092,6 +42185,39 @@ ${A2}  </Activities>
       a2.download = name;
       a2.click();
       setTimeout(() => URL.revokeObjectURL(a2.href), 5e3);
+    }, mobileSave = function(name, txt, type) {
+      const C2 = window.Capacitor, native = !!(C2 && C2.isNativePlatform && C2.isNativePlatform());
+      const box = (where, share, down) => {
+        showText("Guardar " + name, `<p>${where}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${share ? '<button class="btn def" id="msShare" style="min-height:42px">\u{1F4E4} Compartir (WhatsApp, Drive, correo\u2026)</button>' : ""}${down ? '<button class="btn" id="msDown" style="min-height:42px">\u2B07 Descargar</button>' : ""}</div>`);
+        const s2 = document.getElementById("msShare"), d2 = document.getElementById("msDown");
+        if (s2) s2.onclick = () => {
+          share().catch((e2) => {
+            if (e2 && e2.name !== "AbortError") log("warn", "No se pudo compartir: " + (e2.message || e2));
+          });
+        };
+        if (d2) d2.onclick = () => {
+          down();
+          log("info", `Descargado ${name}.`);
+        };
+      };
+      if (native) {
+        const FS = C2.registerPlugin("Filesystem"), SH = C2.registerPlugin("Share");
+        (async () => {
+          let saved = null;
+          try {
+            await FS.writeFile({ path: "Kre-Hoshen/" + name, data: txt, directory: "DOCUMENTS", encoding: "utf8", recursive: true });
+            saved = true;
+          } catch (e2) {
+          }
+          const r2 = await FS.writeFile({ path: name, data: txt, directory: "CACHE", encoding: "utf8" });
+          log("info", saved ? `Guardado en Documentos/Kre-Hoshen/${name}.` : `Listo para compartir: ${name}.`);
+          box(saved ? `Qued\xF3 guardado en el tel\xE9fono en <b>Documentos/Kre-Hoshen/${esc(name)}</b>. Tambi\xE9n puedes mandarlo al PC:` : "M\xE1ndalo al PC o gu\xE1rdalo donde quieras:", () => SH.share({ title: name, files: [r2.uri], dialogTitle: "Compartir " + name }), null);
+        })().catch((e2) => log("err", "No se pudo guardar: " + (e2.message || e2)));
+        return;
+      }
+      const file = new File([txt], name, { type });
+      const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+      box("M\xE1ndalo al PC o gu\xE1rdalo en el tel\xE9fono:", can ? () => navigator.share({ files: [file], title: name }) : null, () => dl(name, txt, type));
     }, saveXML = function(copyOnly) {
       const m2 = curM();
       if (!m2) {
@@ -42106,6 +42232,9 @@ ${A2}  </Activities>
       if (IS_EXE && !copyOnly) {
         dl(fileName(m2) + ".xml", r2.xml, "application/xml");
         log("info", `Guardado "${fileName(m2)}.xml" para HeartToHeart4: ${r2.info}.`);
+      } else if (MOVIL && !copyOnly) {
+        mobileSave(fileName(m2) + ".xml", r2.xml, "application/xml");
+        log("info", `"${fileName(m2)}.xml" para HeartToHeart4: ${r2.info}.`);
       } else {
         copyText(r2.xml, `.xml de "${m2.name}"`);
         if (!IS_EXE && !copyOnly) log("warn", "En la versi\xF3n web no se pueden descargar archivos: se copi\xF3 el .xml. P\xE9galo en un archivo de texto con extensi\xF3n .xml.");
@@ -42125,7 +42254,8 @@ ${A2}  </Activities>
       if (IS_EXE) {
         dl(fileName(m2) + ".json", t2, "application/json");
         log("info", `Guardado "${fileName(m2)}.json".`);
-      } else copyText(t2, ".json");
+      } else if (MOVIL) mobileSave(fileName(m2) + ".json", t2, "application/json");
+      else copyText(t2, ".json");
     }, posLayout = function() {
       const pl = P2.proj && P2.proj.layout;
       const out = {};
@@ -42991,6 +43121,9 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
     };
     let drag = null;
     let lastDown = { id: null, t: 0 };
+    if (MOVIL) svg.addEventListener("touchstart", (e2) => {
+      if (e2.target.closest && e2.target.closest("[data-b]")) e2.preventDefault();
+    }, { passive: false });
     svg.addEventListener("pointerdown", (e2) => {
       const m2 = curM();
       if (!m2) return;
@@ -43004,7 +43137,7 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
       }
       if (g2) {
         const id = g2.dataset.b;
-        if (mode === "sel" && lastDown.id === id && performance.now() - lastDown.t < 450) {
+        if (mode === "sel" && lastDown.id === id && performance.now() - lastDown.t < (MOVIL && e2.pointerType === "touch" ? 550 : 450)) {
           lastDown = { id: null, t: 0 };
           dblBlock(id);
           return;
@@ -43209,6 +43342,72 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
         showText(what, `<p>Copia este texto (Ctrl+A, Ctrl+C):</p><textarea style="width:100%;height:240px;font:11px monospace" readonly>${esc(t2)}</textarea>`);
       }
     }
+    const MOB_VER_URL = "https://raw.githubusercontent.com/fcortes-beep/simulador-kre-hoshen/main/version%20movil/version.json";
+    const verGt = (a2, b2) => {
+      const x2 = String(a2).split(".").map(Number), y2 = String(b2).split(".").map(Number);
+      for (let i2 = 0; i2 < 3; i2++) {
+        if ((x2[i2] || 0) !== (y2[i2] || 0)) return (x2[i2] || 0) > (y2[i2] || 0);
+      }
+      return false;
+    };
+    async function mobileUpdate(manual) {
+      let j2;
+      try {
+        const r2 = await fetch(MOB_VER_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!r2.ok) throw 0;
+        j2 = await r2.json();
+      } catch (e2) {
+        if (manual) log("warn", "No se pudo revisar si hay versi\xF3n nueva (\xBFsin internet?).");
+        return;
+      }
+      if (!j2 || !verGt(j2.version, VER.version)) {
+        if (manual) log("info", `Tienes la \xFAltima versi\xF3n (${VER.version}).`);
+        return;
+      }
+      let skip = null;
+      try {
+        skip = localStorage.getItem("koona-movil-quedarme");
+      } catch (e2) {
+      }
+      if (!manual && skip === j2.version) return;
+      const C2 = window.Capacitor, native = !!(C2 && C2.isNativePlatform && C2.isNativePlatform());
+      const notas = (j2.notas || []).map((n2) => `<li>${esc(n2)}</li>`).join("");
+      showText("Hay una versi\xF3n nueva", `<p>Est\xE1 disponible la versi\xF3n <b>${esc(j2.version)}</b> (tienes la ${esc(VER.version)}).</p>${notas ? `<ul>${notas}</ul>` : ""}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn def" id="muNow" style="min-height:42px">Actualizar ahora</button><button class="btn" id="muLater" style="min-height:42px">M\xE1s tarde</button><button class="btn" id="muStay" style="min-height:42px">Quedarme en esta versi\xF3n</button></div>
+  ${native ? '<p style="color:var(--mu);font-size:13px">Se descarga el instalador nuevo: \xE1brelo y toca Instalar (los movimientos guardados se mantienen).</p>' : ""}`);
+      document.getElementById("muNow").onclick = async () => {
+        closeTxt(false);
+        if (native && j2.android) {
+          location.href = j2.android;
+          return;
+        }
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            await reg.update();
+            const w2 = reg.installing || reg.waiting;
+            if (w2) await new Promise((ok) => {
+              w2.addEventListener("statechange", () => {
+                if (w2.state === "activated") ok();
+              });
+              setTimeout(ok, 8e3);
+            });
+          }
+        } catch (e2) {
+        }
+        location.reload();
+      };
+      document.getElementById("muLater").onclick = () => closeTxt(false);
+      document.getElementById("muStay").onclick = () => {
+        try {
+          localStorage.setItem("koona-movil-quedarme", j2.version);
+        } catch (e2) {
+        }
+        closeTxt(false);
+        log("info", `Te quedas en la versi\xF3n ${VER.version}. Puedes actualizar despu\xE9s en Ayuda \u2192 Buscar actualizaciones.`);
+      };
+    }
+    if (MOVIL) setTimeout(() => mobileUpdate(false), 6e3);
     const PW = 128, PH = 44;
     const COLDEF = { cab: ["#ffa6a6", "Black"], bi: ["#ffa6a6", "Black"], bd: ["#80ffff", "Black"], pd: ["#80ff80", "Black"], pi: ["#ffff80", "Black"] };
     const SVGRP = (id) => id === 0 ? "cab" : [3, 5, 9].includes(id) ? "bd" : [2, 4, 8].includes(id) ? "bi" : [13, 15, 17, 19, 21].includes(id) ? "pd" : "pi";
@@ -43482,6 +43681,10 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
   <p style="margin-bottom:0">Atajos: Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Z, Ctrl+Y, Ctrl+C, Ctrl+V, Supr, Enter, Esc.</p>`),
       novedades: () => showNovedades(),
       buscarAct: () => {
+        if (MOVIL) {
+          mobileUpdate(true);
+          return;
+        }
         if (window.khrApp) {
           window.khrApp.buscarActualizaciones().then((r2) => {
             if (r2 === "dev") log("info", "Las actualizaciones solo funcionan en el programa instalado.");
@@ -43601,7 +43804,7 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
     camTo("34");
     setPose(full(st.pose));
     log("info", "Simulador listo. Sin robot conectado: los movimientos se prueban en la Vista 3D y se guardan como .xml de HeartToHeart4.");
-    if (!IS_EXE) log("info", 'Versi\xF3n web: "Guardar" copia el .xml al portapapeles (el visor no permite descargar archivos).');
+    if (!IS_EXE && !MOVIL) log("info", 'Versi\xF3n web: "Guardar" copia el .xml al portapapeles (el visor no permite descargar archivos).');
     let ro = null;
     observeView(window);
     let last = performance.now();
@@ -43816,6 +44019,10 @@ Servo n.\xBA ${s2.id} \xB7 ${(v2 / U2).toFixed(1)}\xB0 \xB7 l\xEDmites ${s2.min}
       bmHome: $2("browser"),
       v3dBox,
       v3dSec,
+      docks: { edit: $2("medit"), tabla: $2("mtable"), tool: $2("toolbox"), msg: $2("msgs") },
+      onTab: (t2) => {
+        if (t2 === "msg") renderLog();
+      },
       selects: { ui: $2("temaUi"), v3: $2("temaV3"), spd: $2("spd") },
       physOn: () => physOn,
       setPhys: (v2) => setPhys(v2),
