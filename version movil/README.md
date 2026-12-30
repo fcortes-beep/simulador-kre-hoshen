@@ -15,7 +15,7 @@ Página de descarga para los teléfonos: **https://fcortes-beep.github.io/simula
 
 ## 🤖 Android
 
-**Última versión: 1.0.1** · [⬇ Descargar Kre-Hoshen-Android-1.0.1.apk](https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.1/Kre-Hoshen-Android-1.0.1.apk)
+**Última versión: 1.0.2** · [⬇ Descargar Kre-Hoshen-Android-1.0.2.apk](https://github.com/fcortes-beep/simulador-kre-hoshen/raw/main/version%20movil/android/version/1.0.2/Kre-Hoshen-Android-1.0.2.apk)
 
 Cómo instalar:
 1. Descarga el `.apk` desde el teléfono.
@@ -24,7 +24,7 @@ Cómo instalar:
 
 ## 🍎 iPhone y iPad
 
-**Última versión: 1.0.1** · [⬇ Instalar en iPhone/iPad](https://fcortes-beep.github.io/simulador-kre-hoshen/ios/Kre-Hoshen.mobileconfig) (abrir el link **en Safari**)
+**Última versión: 1.0.2** · [⬇ Instalar en iPhone/iPad](https://fcortes-beep.github.io/simulador-kre-hoshen/ios/Kre-Hoshen.mobileconfig) (abrir el link **en Safari**)
 
 Cómo instalar:
 1. Abre el link de arriba **en Safari** y toca **Permitir**.
@@ -39,6 +39,7 @@ El perfil solo agrega el ícono de la app; dice «No verificado» porque no vien
 
 | Versión | Fecha | Android | iPhone / iPad | Cambios |
 |---|---|---|---|---|
+| 1.0.2 | 30-12-2026 | [apk](android/version/1.0.2/) | [mobileconfig](ios/version/1.0.2/) | Ventana Position más cómoda: servos más chicos, franja para deslizar y el teclado solo aparece con un toque corto. |
 | 1.0.1 | 30-12-2026 | [apk](android/version/1.0.1/) | [mobileconfig](ios/version/1.0.1/) | Todo lo del PC menos el robot real: editor, Position, Toolbox, tabla, mensajes y menús; guardar y compartir `.xml`; aviso de versión nueva. |
 | 1.0.0 | 30-12-2026 | [apk](android/version/1.0.0/) | [mobileconfig](ios/version/1.0.0/) | Primera versión: ver movimientos, mando en pantalla, modo solo robot, funciona sin internet. |
 
